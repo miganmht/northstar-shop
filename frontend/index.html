@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Northstar: a demo marketplace for everyday discoveries.">
+  <title>Northstar — Find your everyday extraordinary</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little discovery. A better everyday. <span>Welcome to Northstar</span></div>
+  <header>
+    <div class="header-main shell">
+      <a class="logo" href="./" aria-label="Northstar home"><span class="logo-mark">✳</span> northstar<span class="logo-dot">.</span></a>
+      <form id="search-form" class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" aria-label="Search products" placeholder="Search for your next favorite thing…" maxlength="200"><button type="submit">Search</button></form>
+      <button id="account-button" class="header-action"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><span id="account-label">Sign in</span></button>
+      <button id="cart-button" class="header-action cart-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l3 13h12l2-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span>Cart</span><span id="cart-count" class="count">0</span></button>
+    </div>
+    <nav class="shell main-nav" aria-label="Shop departments"><button class="nav-category active" data-category="">All departments</button><button class="nav-category" data-category="smartphones">Electronics</button><button class="nav-category" data-category="home-decoration">Home & living</button><button class="nav-category" data-category="womens-dresses">Fashion</button><button class="nav-category" data-category="beauty">Beauty</button><span class="nav-note">Curated finds. Everyday prices.</span></nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow"><span></span> THE EVERYDAY EDIT</div><h1 id="hero-title">Good finds.<br>Great everyday.</h1><p>From little essentials to your next big thing.<br>Discover a world of favorites, all in one place.</p><button id="explore-button" class="primary">Explore the collection</button><div class="hero-caption">Thoughtfully picked. Ready to be yours.</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-star">✳</span><div class="art-label">MAKE ROOM FOR<br><strong>something good.</strong></div><div class="shopping-bag"><div class="bag-handle"></div><span>n<span class="bag-star">✳</span></span><small>EVERYDAY DISCOVERIES</small></div><div class="floating-label">Your next favorite<br><strong>is in here.</strong></div></div>
+    </section>
+    <section class="benefits" aria-label="Shopping information"><div><span>◇</span><p><strong>A world of choice</strong><small>Across your favorite categories</small></p></div><div><span>✓</span><p><strong>Your own shopping space</strong><small>A cart saved to your account</small></p></div><div><span>⊞</span><p><strong>Discover something new</strong><small>Browse our sample collection</small></p></div></section>
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="section-heading"><div><div class="eyebrow">THE GOOD STUFF, ALL HERE</div><h2 id="collection-title">Discover your next favorite</h2></div><span id="result-count" aria-live="polite">Loading collection…</span></div>
+      <div class="shop-layout"><aside class="filters"><h3>Shop by category</h3><div id="category-list"></div><div class="filter-note"><span>✳</span><strong>Small finds.<br>Big possibilities.</strong><p>Find what fits your everyday.</p></div></aside><div class="catalog"><div class="catalog-toolbar"><div id="active-filter">All products</div><label>Sort by <select id="sort"><option value="featured">Top rated</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A to Z</option></select></label></div><div id="products" class="product-grid" aria-live="polite"></div><div id="pagination" class="pagination"></div></div></div>
+    </section>
+    <section class="closing-note"><span>✳</span><div><h2>A little more you.</h2><p>Essentials, upgrades, and unexpected favorites. Find them at Northstar.</p></div><button id="back-top" class="outline">Back to top</button></section>
+  </main>
+  <footer class="shell"><a class="logo" href="./">✳ northstar.</a><p>A learning project inspired by modern marketplaces.<br>Sample products · USD prices · No orders or payments</p><span>Built for everyday discovery.</span></footer>
+  <dialog id="auth-dialog" class="auth-dialog"><button class="close" data-close="auth-dialog" aria-label="Close account dialog">×</button><div class="dialog-brand">✳ NORTHSTAR</div><h2 id="auth-title">Welcome back.</h2><p id="auth-subtitle">Sign in to find your saved favorites.</p><form id="auth-form"><label>Username<input id="username" name="username" autocomplete="username" maxlength="150" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><p id="password-hint" hidden>Use at least 8 characters. Avoid common or entirely numeric passwords.</p><p id="auth-error" class="error" role="alert"></p><button class="primary" id="auth-submit" type="submit">Sign in</button></form><button id="auth-toggle" class="text-button">New here? Create an account</button></dialog>
+  <dialog id="account-dialog" class="auth-dialog"><button class="close" data-close="account-dialog" aria-label="Close account details">×</button><div class="dialog-brand">✳ YOUR ACCOUNT</div><h2 id="welcome-user"></h2><p>Your shopping cart is saved to your account.</p><button id="logout" class="primary">Sign out</button></dialog>
+  <dialog id="cart-dialog" class="cart-dialog"><div class="cart-header"><div><div class="eyebrow">YOUR EVERYDAY FINDS</div><h2>Your shopping cart <span id="cart-heading-count"></span></h2></div><button class="close" data-close="cart-dialog" aria-label="Close shopping cart">×</button></div><div id="cart-items"></div><div id="cart-summary"></div></dialog>
+  <dialog id="product-dialog" class="product-dialog"><button class="close" data-close="product-dialog" aria-label="Close product details">×</button><div id="product-detail"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

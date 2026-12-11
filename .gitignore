@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+*.db
+.env
+.env.*
+!.env.example
+!.env.sample
+.dev-secret
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
